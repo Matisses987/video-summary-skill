@@ -1,0 +1,12 @@
+{
+  "name": "video-summary",
+  "displayName": "Video Summary",
+  "version": "1.0.0",
+  "description": "Capability-aware multimodal video summarization and structured study note generation for Bilibili, YouTube, and local videos.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Summarize the video currently open in my browser with timestamped chapters",
+    "Analyze this local video and embed keyframe screenshots into a Markdown note",
+    "Turn this lecture into structured notes with LaTeX formulas and code blocks"
+  ]
+}

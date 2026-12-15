@@ -1,0 +1,18 @@
+[project]
+name = "video-summary-skill"
+version = "1.0.0"
+description = "Capability-aware, cross-harness multimodal video summarization skill for AI coding agents."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+vision = ["Pillow>=10.0"]
+downloader = ["yt-dlp>=2025.0"]
+asr-local = ["faster-whisper>=1.0"]
+all = [
+  "Pillow>=10.0",
+  "yt-dlp>=2025.0",
+  "faster-whisper>=1.0",
+]
