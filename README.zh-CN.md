@@ -6,7 +6,18 @@
 
 **语言：** [English](./README.md) | 简体中文
 
-一个**能力自适应、跨平台、跨 Harness 的高精度多模态视频总结 Agent Skill**。支持 B 站（Bilibili）、YouTube 及本地视频，在无需独立显卡、无需繁重本地模型、无需导出明文 Cookie 的前提下，生成带时间戳跳转、公式准确、关键帧配图的结构化 Markdown 笔记。
+一个**能力自适应、跨平台、跨 Harness 的高精度多模态视频总结 Agent Skill**。支持 **`yt-dlp` 覆盖的 1,000+ 在线视频平台**（如 YouTube、B 站、X/Twitter、Vimeo、TED、TikTok、公开课与直链 `.mp4`/`.m3u8`）以及**任意本地音视频文件**（网课录像、会议录屏、本地音频），在无需独立显卡、无需繁重本地模型、无需导出明文 Cookie 的前提下，生成带时间戳跳转、公式准确、关键帧配图的结构化 Markdown 笔记。
+
+---
+
+## 支持的视频来源
+
+- **1,000+ 在线视频平台（基于 `yt-dlp`）**：支持 YouTube、B 站（Bilibili）、X (Twitter)、Vimeo、TED、TikTok、各大公开课平台以及直链 `.mp4` / `.m3u8` 视频流。
+- **任意本地音视频文件（基于 `ffmpeg`）**：支持 `.mp4`、`.mkv`、`.mov`、`.webm`、`.flv`、`.mp3`、`.m4a` 等常见格式，适合会议回放、屏幕录制和本地下载课程。
+- **B 站专项增强**：配合 `chrome-devtools-mcp` 时，可在不写入磁盘 Cookie 的前提下，直接从已登录标签页提取 AI/CC 字幕、分 P 章节和 UP 主置顶勘误。
+- **适用边界说明**：
+  - 强登录校验或反爬严格的网站（如部分短视频/私密课程）可能需要传入 `--cookies-browser`，或先保存为本地文件再处理。
+  - 不支持带 DRM 版权加密的流媒体/付费课程，也不支持正在进行中的实时直播。
 
 ---
 
@@ -16,7 +27,7 @@
 
 ```mermaid
 flowchart TD
-    Src["视频来源：B站 / YouTube / 本地文件 / 已打开的浏览器标签页"]
+    Src["视频来源：1,000+ 在线平台 / 本地音视频 / 已打开的浏览器标签页"]
     MCP{"是否已连接 chrome-devtools-mcp？"}
     Edge["标签页内 WBI 请求：元数据、AI/CC 字幕、章节、置顶勘误（零 Cookie 落盘）"]
     Inspect["video_prep.py inspect（探测时长与可用字幕）"]
@@ -66,7 +77,7 @@ flowchart TD
 - **基础必需**：
   - `python3`（`>= 3.9`）
   - `ffmpeg` 与 `ffprobe`
-  - `yt-dlp`（建议 `2025+` 最新版本以稳定支持 B 站 / YouTube）
+  - `yt-dlp`（建议 `2025+` 最新版本以稳定支持主流在线平台）
 - **推荐可选**：
   - `Pillow`（`pip install Pillow`）：启用 dHash 关键帧去重和 3×3 拼图渲染。
   - **可选 ASR 语音转写兜底**（仅在 `vision`/`text` 环境且视频无任何字幕时需要）：`faster-whisper`、`whisper` CLI 或 OpenAI 兼容语音转写接口（`OPENAI_API_KEY`、`GROQ_API_KEY` 或 `VIDEO_SUMMARY_ASR_API_KEY`）。
@@ -122,8 +133,9 @@ cd video-summary-skill
 # 1. 环境与 ASR 后端体检
 python3 scripts/video_prep.py doctor
 
-# 2. 探测视频元数据与推荐模式
-python3 scripts/video_prep.py inspect "https://www.bilibili.com/video/BV1xx411c7mD"
+# 2. 探测在线链接或本地媒体元数据与推荐模式
+python3 scripts/video_prep.py inspect "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+python3 scripts/video_prep.py inspect ./lecture_recording.mp4
 
 # 3. 为 Antigravity / Gemini (av) 准备素材（含关键帧）
 python3 scripts/video_prep.py prepare "<source>" --capability av --with-keyframes

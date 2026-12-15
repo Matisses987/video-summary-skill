@@ -6,7 +6,18 @@
 
 **Language:** English | [简体中文](./README.zh-CN.md)
 
-A **capability-aware, cross-harness multimodal video summarization skill** for AI coding agents. It bridges Bilibili, YouTube, and local videos into formula-accurate, timestamped, keyframe-illustrated Markdown notes—without forcing a GPU, heavy local ASR installs, or plaintext cookie exports.
+A **capability-aware, cross-harness multimodal video summarization skill** for AI coding agents. It turns **1,000+ online video platforms** (via `yt-dlp`: YouTube, Bilibili, X/Twitter, Vimeo, TED, TikTok, direct `.mp4`/`.m3u8` streams, etc.) and **any local audio/video file** (screen recordings, lectures, meetings) into formula-accurate, timestamped, keyframe-illustrated Markdown notes—without forcing a GPU, heavy local ASR installs, or plaintext cookie exports.
+
+---
+
+## Supported Sources
+
+- **1,000+ Online Platforms (`yt-dlp`)**: YouTube, Bilibili, X (Twitter), Vimeo, TED, TikTok, open courseware, and direct `.mp4` / `.m3u8` media links.
+- **Any Local Audio/Video (`ffmpeg`)**: `.mp4`, `.mkv`, `.mov`, `.webm`, `.flv`, `.mp3`, `.m4a`—ideal for meeting recordings, local lectures, and screen captures.
+- **Dedicated Bilibili Enhancement**: When paired with `chrome-devtools-mcp`, extracts logged-in AI/CC subtitles, multi-part chapters, and UP-pinned errata directly inside your open browser tab without touching disk cookies.
+- **Scope & Limitations**:
+  - Sites with strict login walls or anti-bot checks may require `--cookies-browser` or downloading the media locally first.
+  - DRM-protected streams/courses (e.g., Netflix, Widevine) and ongoing live broadcasts are not supported.
 
 ---
 
@@ -16,7 +27,7 @@ Instead of hardcoding a single rigid workflow, `video_prep.py` adapts automatica
 
 ```mermaid
 flowchart TD
-    Src["Video Source: Bilibili / YouTube / Local File / Open Browser Tab"]
+    Src["Video Source: 1,000+ Online Platforms / Local Media / Open Browser Tab"]
     MCP{"chrome-devtools-mcp available?"}
     Edge["In-Tab WBI Fetch: Metadata, AI/CC Subtitles, Chapters, Pinned Errata (Zero Cookie Disk Write)"]
     Inspect["video_prep.py inspect (Duration + Subtitles)"]
@@ -66,7 +77,7 @@ flowchart TD
 - **Required**:
   - `python3` (`>= 3.9`)
   - `ffmpeg` and `ffprobe`
-  - `yt-dlp` (recent `2025+` release recommended for Bilibili/YouTube)
+  - `yt-dlp` (recent `2025+` release recommended for reliable extraction across online platforms)
 - **Recommended (Optional)**:
   - `Pillow` (`pip install Pillow`) — enables dHash keyframe deduplication and 3×3 contact sheet rendering.
   - **Optional ASR fallback** (only needed on `vision`/`text` harnesses when a video has no subtitles): `faster-whisper`, `whisper` CLI, or an OpenAI-compatible transcription API (`OPENAI_API_KEY`, `GROQ_API_KEY`, or `VIDEO_SUMMARY_ASR_API_KEY`).
@@ -122,8 +133,9 @@ To preview without changing files, append `--dry-run`. To uninstall, run `./unin
 # 1. Check dependencies and ASR backends
 python3 scripts/video_prep.py doctor
 
-# 2. Inspect URL or local file metadata
-python3 scripts/video_prep.py inspect "https://www.bilibili.com/video/BV1xx411c7mD"
+# 2. Inspect an online URL or local media file
+python3 scripts/video_prep.py inspect "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+python3 scripts/video_prep.py inspect ./lecture_recording.mp4
 
 # 3. Prepare assets for Antigravity / Gemini (av)
 python3 scripts/video_prep.py prepare "<source>" --capability av --with-keyframes
